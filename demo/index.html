@@ -35,7 +35,7 @@
       <p class="login-levels-note">越权提问不会看到内容，只提示命中了多少份受限资料。</p>
     </div>
 
-    <div class="login-foot">质量部内部系统 · v0.3 演示 · 静态演示页：预置数据快照，非真实运行系统</div>
+    <div class="login-foot">质量部内部系统 · v0.3 演示 · 预录问答 · 来源可预览并下载虚构样例</div>
   </div>
 
   <div class="login-right">
@@ -143,7 +143,7 @@
     <div class="footnote">
       <span id="llmMode">检索模式：抽取式</span>
       <span class="sep">·</span>
-      <span>静态演示：预置数据快照，不能查询新内容</span>
+      <span>预录问答 · 可预览并下载虚构样例</span>
     </div>
   </footer>
 </div>
@@ -162,7 +162,9 @@
 
 <div class="toasts" id="toasts"></div>
 
+<script src="./offline.js"></script>
 <script src="./mock-api.js"></script>
-<script src="./app.js"></script>
+<dialog id="sample"><form method="dialog"><button aria-label="关闭预览">关闭 ×</button></form><small>公开演示 · 虚构文件摘录</small><h2></h2><article></article><a>下载文件</a></dialog>
+<script src="./samples.js"></script><script src="./app.js"></script>
 </body>
 </html>

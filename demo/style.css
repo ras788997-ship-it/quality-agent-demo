@@ -625,3 +625,12 @@ button.mini:hover { border-color: var(--brand); color: var(--brand); }
   .src { margin-left: 0; }
   .sources h4 { margin-left: 0; }
 }
+
+#sample{margin:auto;padding:28px;width:min(630px,92vw);max-height:84dvh;border:0;border-radius:18px;color:#203351;box-shadow:0 16px 80px #10244a35;overflow-wrap:anywhere}
+#sample::backdrop{background:#13284970}
+#sample button{float:right;border:0;padding:7px 11px;border-radius:8px;cursor:pointer}
+#sample h2{font-size:21px;margin:20px 0}#sample h3{font-size:14px;color:#2761af;margin:16px 0 6px}
+#sample p{line-height:1.7;font-size:15px}#sample article{padding:2px 18px 18px;background:#f4f7fc;border-radius:12px}
+#sample a,.src .getSample{display:inline-block;background:#245eda;color:white!important;border-radius:8px;padding:8px 14px;text-decoration:none;font-size:13px;text-align:center}
+#sample a{margin-top:20px}.src .ops{display:flex;flex-wrap:wrap;gap:6px}
+@media(max-width:600px){.sources .src{display:flex!important;flex-wrap:wrap}.src .body{min-width:0;flex:1;overflow-wrap:anywhere}.src .ops{flex-basis:100%;justify-content:flex-end}}

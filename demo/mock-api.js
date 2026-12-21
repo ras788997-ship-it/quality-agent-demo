@@ -18,6 +18,7 @@
   var approvedOne = false;
 
   function loadJson(rel) {
+    if (location.protocol === "file:" && window.offlineRecords) return Promise.resolve(window.offlineRecords[rel]);
     if (cache[rel]) return cache[rel];
     cache[rel] = realFetch(new URL(rel, ROOT).toString()).then(function (r) {
       if (!r.ok) throw new Error("missing " + rel);
@@ -213,7 +214,7 @@
   window.fetch = function (input, init) {
     var url = (typeof input === "string") ? input : (input && input.url) || "";
     var abs = new URL(url, location.href);
-    var path = abs.pathname;
+    var path = abs.pathname.replace(/^\/[A-Za-z]:\/api\//, "/api/");
     if (path.indexOf("/api/") !== 0) return realFetch(input, init);
 
     var method = String((init && init.method) || (input && input.method) || "GET").toUpperCase();
