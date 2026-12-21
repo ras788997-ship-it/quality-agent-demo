@@ -793,9 +793,8 @@
 
     const links = okFiles.map((f) => {
       const label = { xlsx: "下载 Excel", pptx: "下载 PPT", txt: "文字摘要" }[f.format] || `下载 ${f.format}`;
-      return f.url
-        ? `<a class="dl" href="${esc(f.url)}">${esc(label)}</a>`
-        : (f.path ? `<button class="mini" data-open="${esc(f.path)}">${esc(label)}</button>` : "");
+      const sample=rep.overall?.inspected ? 'quality' : 'complaints';
+      return '<a class="dl" download href="./samples/'+sample+'.'+esc(f.format)+'">'+esc(label)+'</a>';
     }).join("");
     const failed = artifacts
       .filter((f) => f && !f.ok)
@@ -805,13 +804,12 @@
       }).join("");
     const grayPpt = pptDenied
       ? '<span class="file-denied" title="PPT 导出需要经理权限">PPT · 需经理权限</span>' : "";
-    const open = okFiles.filter((f) => f.path)
-      .map((f) => `<button class="mini" data-open="${esc(f.path)}">打开位置</button>`).join("");
+    const open = "";
 
     return `<div class="report">
       <div class="kpis">${kpis.map(([k, v]) => `<span><b>${esc(v)}</b>${esc(k)}</span>`).join("")}</div>
       <div class="files">${links}${grayPpt}${failed}${open}</div>
-      <div class="muted">${rep.from_cache ? "台账数据未变，本次复用上次计算" : "本次已重新计算"} · 数据版本 v${esc(rep.data_version || "?")}</div>
+      <div class="muted">${rep.from_cache ? "台账数据未变，本次复用上次计算" : "演示报表 · 预录数据"} · 数据版本 v${esc(rep.data_version || "?")}</div>
     </div>`;
   }
 
@@ -842,9 +840,27 @@
           <div class="path" title="展示路径（已按密级脱敏）">${esc(displayPath)}</div>
         </div>
         <div class="ops">
-          <button data-open="${esc(c.path)}">打开位置</button>
-          <button data-copy="${esc(c.path)}">复制路径</button>
+          <button class="previewSample">打开预览</button><a class="getSample">下载</a>
         </div>`;
+      const rows = [];
+      for (const ref of cites.filter(ref=>ref.name===c.name)) {
+        if (!rows.some(r=>r[0]===ref.loc && r[1]===ref.excerpt)) rows.push([ref.loc,ref.excerpt]);
+      }
+      const file=sampleFiles[JSON.stringify([c.name,rows])];
+      if(!file) node.querySelector(".ops").remove();
+      else {
+        const link=node.querySelector(".getSample");
+        link.href="./samples/"+file;
+        link.download="演示摘录-"+c.name;
+        node.querySelector(".previewSample").onclick=()=>{
+          const modal=document.getElementById("sample");
+          modal.querySelector("h2").textContent=c.name;
+          modal.querySelector("article").innerHTML=rows.map(([loc,text])=>'<h3>'+esc(loc)+'</h3><p>'+esc(text)+'</p>').join("");
+          const save=modal.querySelector("a");
+          save.href=link.href;save.download=link.download;save.textContent="下载演示文件 · "+file.split(".").pop().toUpperCase();
+          modal.showModal();modal.scrollTop=0;
+        };
+      }
       box.appendChild(node);
     }
     bubble.appendChild(box);
@@ -1140,9 +1156,8 @@
       const files = (it.files || []).filter((f) => f && f.ok);
       const links = files.map((f) => {
         const label = { xlsx: "Excel", pptx: "PPT", txt: "摘要" }[f.format] || f.format;
-        return f.url
-          ? `<a class="dl" href="${esc(f.url)}">${esc(label)}</a>`
-          : `<button class="mini" data-act="open" data-path="${esc(f.path || "")}">${esc(label)}</button>`;
+        const sample=it.overall?.inspected===0 || /客诉/.test(spec.raw||'') ? 'complaints' : 'quality';
+      return '<a class="dl" download href="./samples/'+sample+'.'+esc(f.format)+'">'+esc(label)+'</a>';
       }).join("");
       const owner = it.owner ? ` · 生成人 ${esc(accountName(it.owner))}` : "";
       return `<div class="p-report">
